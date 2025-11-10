@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Cases - TechAnalyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="sticky top-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold">TechAnalyzer</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-blue-600 transition">Home</a>
+                    <a href="products.html" class="hover:text-blue-600 transition">Products</a>
+                    <a href="technologies.html" class="hover:text-blue-600 transition">Technologies</a>
+                    <a href="use-cases.html" class="text-blue-600 font-medium">Use Cases</a>
+                    <a href="pricing.html" class="hover:text-blue-600 transition">Pricing</a>
+                    <a href="blog.html" class="hover:text-blue-600 transition">Blog</a>
+                    <a href="contact.html" class="hover:text-blue-600 transition">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 hover:text-blue-600 transition">Home</a>
+                <a href="products.html" class="block py-2 hover:text-blue-600 transition">Products</a>
+                <a href="technologies.html" class="block py-2 hover:text-blue-600 transition">Technologies</a>
+                <a href="use-cases.html" class="block py-2 text-blue-600 font-medium">Use Cases</a>
+                <a href="pricing.html" class="block py-2 hover:text-blue-600 transition">Pricing</a>
+                <a href="blog.html" class="block py-2 hover:text-blue-600 transition">Blog</a>
+                <a href="contact.html" class="block py-2 hover:text-blue-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Use Cases</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover how TechAnalyzer can help you gain valuable insights and make informed decisions.
+                </p>
+            </div>
+        </section>
+
+        <!-- Use Cases Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <!-- Lead Generation -->
+                <div class="mb-16">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+                                <i class="fas fa-user-plus text-blue-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4">Lead Generation</h2>
+                            <p class="text-gray-600 mb-6">
+                                Identify potential customers based on the technologies they use. TechAnalyzer helps you 
+                                find websites using specific technologies, making it easier to target your sales efforts.
+                            </p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Find websites using technologies that complement your product</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Identify websites using outdated technologies that need updating</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Discover companies using competitors' products</span>
+                                </li>
+                            </ul>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition">
+                                Learn More
+                            </button>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold mb-2">How It Works</h3>
+                                    <div class="space-y-4">
+                                        <div class="flex items-start">
+                                            <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">1</div>
+                                            <p>Search for websites using specific technologies</p>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">2</div>
+                                            <p>Filter results by industry, company size, or location</p>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <div class="bg-blue-100 text-blue-600 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">3</div>
+                                            <p>Export leads and integrate with your CRM</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-medium">Lead Quality Score</span>
+                                        <span class="text-green-600 font-bold">92%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Research -->
+                <div class="mb-16">
+                    <div class="flex flex-col md:flex-row-reverse items-center">
+                        <div class="md:w-1/2 mb-8 md:mb-0 md:pl-8">
+                            <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+                                <i class="fas fa-chart-pie text-green-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4">Market Research</h2>
+                            <p class="text-gray-600 mb-6">
+                                Gain insights into technology trends and market shares across industries. 
+                                TechAnalyzer provides comprehensive data on technology adoption and usage patterns.
+                            </p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Track technology adoption trends over time</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Analyze technology usage by industry or region</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Compare market share of competing technologies</span>
+                                </li>
+                            </ul>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition">
+                                Learn More
+                            </button>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold mb-4">Technology Market Share</h3>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <div class="flex justify-between mb-1">
+                                                <span>WordPress</span>
+                                                <span>43%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-blue-600 h-2 rounded-full" style="width: 43%"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between mb-1">
+                                                <span>Shopify</span>
+                                                <span>21%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full" style="width: 21%"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between mb-1">
+                                                <span>Magento</span>
+                                                <span>12%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-purple-600 h-2 rounded-full" style="width: 12%"></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="flex justify-between mb-1">
+                                                <span>Others</span>
+                                                <span>24%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-gray-600 h-2 rounded-full" style="width: 24%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center text-sm text-gray-500">
+                                    E-commerce Platform Market Share 2023
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitor Analysis -->
+                <div class="mb-16">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                            <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                                <i class="fas fa-search text-purple-600 text-2xl"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-4">Competitor Analysis</h2>
+                            <p class="text-gray-600 mb-6">
+                                Understand your competitors' technology stack and stay ahead of industry trends. 
+                                TechAnalyzer helps you identify the technologies your competitors are using and how they're evolving.
+                            </p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Discover the complete technology stack of competitors</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Monitor technology changes and updates</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                    <span>Identify technology gaps and opportunities</span>
+                                </li>
+                            </ul>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition">
+                                Learn More
+                            </button>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="bg-gray-50 rounded-xl p-8 shadow-lg">
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-semibold mb-4">Competitor Technology Stack</h3>
+                                    <div class="bg-white rounded-lg p-4 mb-4">
+                                        <div class="flex items-center mb-3">
+                                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fas fa-globe text-blue-600"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold">Competitor A</h4>
+                                                <p class="text-sm text-gray-500">E-commerce Platform</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Shopify</span>
+                                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Google Analytics</span>
+                                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Hotjar</span>
+                                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Mailchimp</span>
+                                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Zendesk</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-4">
+                                        <div class="flex items-center mb-3">
+                                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                                <i class="fas fa-globe text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold">Competitor B</h4>
+                                                <p class="text-sm text-gray-500">SaaS Platform</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React</span>
+                                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Node.js</span>
+                                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">AWS</span>
+                                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">MongoDB</span>
+                                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Segment</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Use Cases -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-code text-yellow-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Development</h3>
+                        <p class="text-gray-600 mb-4">
+                            Discover the technologies used on websites to inform your development decisions and 
+                            ensure compatibility with industry standards.
+                        </p>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Security</h3>
+                        <p class="text-gray-600 mb-4">
+                            Identify potential security risks by detecting outdated or vulnerable technologies 
+                            used on websites and applications.
+                        </p>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-xl p-6 hover:shadow-lg transition">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-graduation-cap text-indigo-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Education</h3>
+                        <p class="text-gray-600 mb-4">
+                            Learn about web technologies by exploring real-world examples and understanding 
+                            how they're implemented across different industries.
+                        </p>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-4">Ready to get started?</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">
+                    Join thousands of professionals who use TechAnalyzer to gain insights into website technologies.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="bg-white text-blue-600 hover:bg-gray-100 font-medium py-3 px-8 rounded-lg transition">
+                        Get Started for Free
+                    </button>
+                    <button class="bg-transparent hover:bg-white/10 text-white font-medium py-3 px-8 rounded-lg border border-white transition">
+                        View Demo
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">TechAnalyzer</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Discover the technologies behind any website.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Browser Extension</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">API</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Reports</a></li>
+                        <li><a href="pricing.html" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="technologies.html" class="text-gray-400 hover:text-white transition">Technologies</a></li>
+                        <li><a href="use-cases.html" class="text-gray-400 hover:text-white transition">Use Cases</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">
+                        Subscribe to our newsletter for the latest updates.
+                    </p>
+                    <div class="mt-4 flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-600 w-full">
+                        <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 TechAnalyzer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.grid > div, .mb-16').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

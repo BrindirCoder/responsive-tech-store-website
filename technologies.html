@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technologies - TechAnalyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="sticky top-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold">TechAnalyzer</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-blue-600 transition">Home</a>
+                    <a href="products.html" class="hover:text-blue-600 transition">Products</a>
+                    <a href="technologies.html" class="text-blue-600 font-medium">Technologies</a>
+                    <a href="use-cases.html" class="hover:text-blue-600 transition">Use Cases</a>
+                    <a href="pricing.html" class="hover:text-blue-600 transition">Pricing</a>
+                    <a href="blog.html" class="hover:text-blue-600 transition">Blog</a>
+                    <a href="contact.html" class="hover:text-blue-600 transition">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 hover:text-blue-600 transition">Home</a>
+                <a href="products.html" class="block py-2 hover:text-blue-600 transition">Products</a>
+                <a href="technologies.html" class="block py-2 text-blue-600 font-medium">Technologies</a>
+                <a href="use-cases.html" class="block py-2 hover:text-blue-600 transition">Use Cases</a>
+                <a href="pricing.html" class="block py-2 hover:text-blue-600 transition">Pricing</a>
+                <a href="blog.html" class="block py-2 hover:text-blue-600 transition">Blog</a>
+                <a href="contact.html" class="block py-2 hover:text-blue-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Technologies</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                    Explore our comprehensive database of web technologies. We detect over 1,000 technologies 
+                    including frameworks, content management systems, e-commerce platforms, and more.
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Search technologies..." 
+                            class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        >
+                        <button class="absolute right-3 top-3 text-gray-400">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="py-8 bg-white border-b">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="category-filter px-4 py-2 rounded-lg bg-blue-600 text-white font-medium" data-category="all">
+                        All Technologies
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 font-medium" data-category="cms">
+                        CMS
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 font-medium" data-category="ecommerce">
+                        E-commerce
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 font-medium" data-category="frameworks">
+                        Frameworks
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 font-medium" data-category="analytics">
+                        Analytics
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 font-medium" data-category="servers">
+                        Web Servers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technologies Grid -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div id="technologies-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Technologies will be dynamically loaded here -->
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="text-center mt-12">
+                    <button id="load-more-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition">
+                        Load More
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-blue-600 text-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl font-bold mb-2">1,000+</div>
+                        <div>Technologies Detected</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold mb-2">50+</div>
+                        <div>Categories</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold mb-2">100+</div>
+                        <div>New Technologies Monthly</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold mb-2">24/7</div>
+                        <div>Updates</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">TechAnalyzer</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Discover the technologies behind any website.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Browser Extension</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">API</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Reports</a></li>
+                        <li><a href="pricing.html" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="technologies.html" class="text-gray-400 hover:text-white transition">Technologies</a></li>
+                        <li><a href="use-cases.html" class="text-gray-400 hover:text-white transition">Use Cases</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">
+                        Subscribe to our newsletter for the latest updates.
+                    </p>
+                    <div class="mt-4 flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-600 w-full">
+                        <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 TechAnalyzer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Technology data
+        const technologies = [
+            // CMS
+            { name: "WordPress", category: "cms", icon: "fab fa-wordpress", color: "blue" },
+            { name: "Drupal", category: "cms", icon: "fab fa-drupal", color: "blue" },
+            { name: "Joomla", category: "cms", icon: "fas fa-cube", color: "orange" },
+            { name: "Magento", category: "cms", icon: "fas fa-shopping-bag", color: "orange" },
+            { name: "Shopify", category: "cms", icon: "fab fa-shopify", color: "green" },
+            { name: "Squarespace", category: "cms", icon: "fas fa-square", color: "black" },
+            
+            // E-commerce
+            { name: "WooCommerce", category: "ecommerce", icon: "fas fa-shopping-cart", color: "purple" },
+            { name: "BigCommerce", category: "ecommerce", icon: "fas fa-store", color: "yellow" },
+            { name: "PrestaShop", category: "ecommerce", icon: "fas fa-shopping-basket", color: "blue" },
+            { name: "OpenCart", category: "ecommerce", icon: "fas fa-shopping-bag", color: "orange" },
+            { name: "Volusion", category: "ecommerce", icon: "fas fa-store", color: "blue" },
+            { name: "3dcart", category: "ecommerce", icon: "fas fa-cube", color: "green" },
+            
+            // Frameworks
+            { name: "React", category: "frameworks", icon: "fab fa-react", color: "blue" },
+            { name: "Vue.js", category: "frameworks", icon: "fab fa-vuejs", color: "green" },
+            { name: "Angular", category: "frameworks", icon: "fab fa-angular", color: "red" },
+            { name: "jQuery", category: "frameworks", icon: "fab fa-js", color: "yellow" },
+            { name: "Bootstrap", category: "frameworks", icon: "fab fa-bootstrap", color: "purple" },
+            { name: "Laravel", category: "frameworks", icon: "fab fa-laravel", color: "red" },
+            
+            // Analytics
+            { name: "Google Analytics", category: "analytics", icon: "fab fa-google", color: "yellow" },
+            { name: "Hotjar", category: "analytics", icon: "fas fa-fire", color: "red" },
+            { name: "Mixpanel", category: "analytics", icon: "fas fa-chart-pie", color: "blue" },
+            { name: "Adobe Analytics", category: "analytics", icon: "fab fa-adobe", color: "red" },
+            { name: "Matomo", category: "analytics", icon: "fas fa-chart-line", color: "yellow" },
+            { name: "Piwik", category: "analytics", icon: "fas fa-chart-bar", color: "green" },
+            
+            // Web Servers
+            { name: "Apache", category: "servers", icon: "fas fa-server", color: "green" },
+            { name: "Nginx", category: "servers", icon: "fas fa-server", color: "green" },
+            { name: "Microsoft IIS", category: "servers", icon: "fab fa-microsoft", color: "blue" },
+            { name: "LiteSpeed", category: "servers", icon: "fas fa-bolt", color: "yellow" },
+            { name: "Node.js", category: "servers", icon: "fab fa-node-js", color: "green" },
+            { name: "Envoy", category: "servers", icon: "fas fa-rocket", color: "blue" }
+        ];
+
+        // DOM elements
+        const technologiesGrid = document.getElementById('technologies-grid');
+        const searchInput = document.getElementById('search-input');
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const loadMoreBtn = document.getElementById('load-more-btn');
+        
+        // State
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let displayedItems = 8;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTechnologies();
+            
+            // Category filter event listeners
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    // Update active filter
+                    categoryFilters.forEach(f => {
+                        f.classList.remove('bg-blue-600', 'text-white');
+                        f.classList.add('bg-gray-200', 'hover:bg-gray-300');
+                    });
+                    this.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+                    this.classList.add('bg-blue-600', 'text-white');
+                    
+                    // Update state and re-render
+                    currentCategory = this.dataset.category;
+                    displayedItems = 8;
+                    renderTechnologies();
+                });
+            });
+            
+            // Search input event listener
+            searchInput.addEventListener('input', function() {
+                searchQuery = this.value.toLowerCase();
+                displayedItems = 8;
+                renderTechnologies();
+            });
+            
+            // Load more button event listener
+            loadMoreBtn.addEventListener('click', function() {
+                displayedItems += 8;
+                renderTechnologies();
+            });
+        });
+        
+        // Render technologies
+        function renderTechnologies() {
+            // Filter technologies based on category and search query
+            let filteredTechnologies = technologies;
+            
+            if (currentCategory !== 'all') {
+                filteredTechnologies = filteredTechnologies.filter(tech => tech.category === currentCategory);
+            }
+            
+            if (searchQuery) {
+                filteredTechnologies = filteredTechnologies.filter(tech => 
+                    tech.name.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            // Limit displayed items
+            const technologiesToShow = filteredTechnologies.slice(0, displayedItems);
+            
+            // Clear grid
+            technologiesGrid.innerHTML = '';
+            
+            // Render technologies
+            technologiesToShow.forEach((tech, index) => {
+                const techCard = document.createElement('div');
+                techCard.className = 'bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition transform hover:-translate-y-1';
+                techCard.style.animationDelay = `${index * 0.05}s`;
+                techCard.classList.add('animate-fade-in');
+                
+                techCard.innerHTML = `
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-${tech.color}-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="${tech.icon} text-${tech.color}-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">${tech.name}</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        ${getTechDescription(tech.name)}
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500 capitalize">${tech.category}</span>
+                        <button class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                            Learn More
+                        </button>
+                    </div>
+                `;
+                
+                technologiesGrid.appendChild(techCard);
+            });
+            
+            // Show/hide load more button
+            if (filteredTechnologies.length <= displayedItems) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-block';
+            }
+            
+            // Show message if no technologies found
+            if (filteredTechnologies.length === 0) {
+                technologiesGrid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-search text-gray-300 text-5xl mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-600 mb-2">No technologies found</h3>
+                        <p class="text-gray-500">Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Get technology description
+        function getTechDescription(techName) {
+            const descriptions = {
+                "WordPress": "The most popular content management system in the world.",
+                "Drupal": "A flexible content management framework.",
+                "Joomla": "A user-friendly content management system.",
+                "Magento": "A leading e-commerce platform.",
+                "Shopify": "An all-in-one e-commerce platform.",
+                "Squarespace": "A website builder with integrated e-commerce.",
+                "WooCommerce": "An open-source e-commerce plugin for WordPress.",
+                "BigCommerce": "A cloud-based e-commerce platform.",
+                "PrestaShop": "An open-source e-commerce solution.",
+                "OpenCart": "A popular open-source shopping cart system.",
+                "Volusion": "An all-in-one e-commerce solution.",
+                "3dcart": "A feature-rich e-commerce platform.",
+                "React": "A JavaScript library for building user interfaces.",
+                "Vue.js": "A progressive JavaScript framework.",
+                "Angular": "A platform for building mobile and desktop web applications.",
+                "jQuery": "A fast, small, and feature-rich JavaScript library.",
+                "Bootstrap": "The world's most popular CSS framework.",
+                "Laravel": "A PHP web application framework.",
+                "Google Analytics": "A web analytics service offered by Google.",
+                "Hotjar": "A behavior analytics and user feedback service.",
+                "Mixpanel": "A product analytics platform.",
+                "Adobe Analytics": "A marketing analytics platform.",
+                "Matomo": "An open-source web analytics platform.",
+                "Piwik": "An open-source web analytics application.",
+                "Apache": "The most widely used web server software.",
+                "Nginx": "A web server that can also be used as a reverse proxy.",
+                "Microsoft IIS": "A web server created by Microsoft.",
+                "LiteSpeed": "A high-performance web server.",
+                "Node.js": "A JavaScript runtime built on Chrome's V8 JavaScript engine.",
+                "Envoy": "A high-performance C++ distributed proxy."
+            };
+            
+            return descriptions[techName] || "A popular web technology used by many websites.";
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>

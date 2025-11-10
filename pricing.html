@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - TechAnalyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Pricing card hover effect */
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pricing-card.featured {
+            transform: scale(1.05);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="sticky top-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold">TechAnalyzer</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-blue-600 transition">Home</a>
+                    <a href="products.html" class="hover:text-blue-600 transition">Products</a>
+                    <a href="technologies.html" class="hover:text-blue-600 transition">Technologies</a>
+                    <a href="use-cases.html" class="hover:text-blue-600 transition">Use Cases</a>
+                    <a href="pricing.html" class="text-blue-600 font-medium">Pricing</a>
+                    <a href="blog.html" class="hover:text-blue-600 transition">Blog</a>
+                    <a href="contact.html" class="hover:text-blue-600 transition">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 hover:text-blue-600 transition">Home</a>
+                <a href="products.html" class="block py-2 hover:text-blue-600 transition">Products</a>
+                <a href="technologies.html" class="block py-2 hover:text-blue-600 transition">Technologies</a>
+                <a href="use-cases.html" class="block py-2 hover:text-blue-600 transition">Use Cases</a>
+                <a href="pricing.html" class="block py-2 text-blue-600 font-medium">Pricing</a>
+                <a href="blog.html" class="block py-2 hover:text-blue-600 transition">Blog</a>
+                <a href="contact.html" class="block py-2 hover:text-blue-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Simple, Transparent Pricing</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Choose the plan that works best for you. All plans include access to our technology database.
+                </p>
+            </div>
+        </section>
+
+        <!-- Pricing Toggle -->
+        <section class="py-8 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-center">
+                    <div class="inline-flex bg-gray-100 p-1 rounded-lg">
+                        <button id="monthly-toggle" class="px-6 py-2 rounded-md bg-white shadow font-medium">
+                            Monthly
+                        </button>
+                        <button id="yearly-toggle" class="px-6 py-2 rounded-md font-medium">
+                            Yearly <span class="text-green-600 ml-1">(Save 20%)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Cards -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Free Plan -->
+                    <div class="pricing-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-2">Free</h3>
+                            <p class="text-gray-600 mb-6">Perfect for individuals and small projects</p>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold">$0</span>
+                                <span class="text-gray-600">/month</span>
+                            </div>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Up to 100 lookups per month</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Basic technology detection</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Browser extension access</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-times-circle text-gray-300 mt-1 mr-3"></i>
+                                    <span>API access</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-times-circle text-gray-300 mt-1 mr-3"></i>
+                                    <span>Advanced reports</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-times-circle text-gray-300 mt-1 mr-3"></i>
+                                    <span>Email support</span>
+                                </li>
+                            </ul>
+                            <button class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium py-3 px-6 rounded-lg transition">
+                                Get Started
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Professional Plan -->
+                    <div class="pricing-card featured bg-white rounded-xl shadow-lg overflow-hidden border-2 border-blue-600 relative">
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-medium">
+                            Most Popular
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-2">Professional</h3>
+                            <p class="text-gray-600 mb-6">For growing businesses and professionals</p>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold monthly-price">$29</span>
+                                <span class="text-4xl font-bold yearly-price hidden">$23</span>
+                                <span class="text-gray-600">/month</span>
+                            </div>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Up to 5,000 lookups per month</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Advanced technology detection</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Browser extension with premium features</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>API access (5,000 requests/month)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Basic reports</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Email support</span>
+                                </li>
+                            </ul>
+                            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition">
+                                Get Started
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Enterprise Plan -->
+                    <div class="pricing-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                            <p class="text-gray-600 mb-6">For large organizations with custom needs</p>
+                            <div class="mb-6">
+                                <span class="text-4xl font-bold">Custom</span>
+                            </div>
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Unlimited lookups</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Complete technology detection</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Browser extension with all features</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>API access (unlimited requests)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Advanced reports and analytics</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Priority support</span>
+                                </li>
+                            </ul>
+                            <button class="w-full bg-gray-800 hover:bg-gray-900 text-white font-medium py-3 px-6 rounded-lg transition">
+                                Contact Sales
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Comparison -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Feature Comparison</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Compare the features included in each plan to find the best fit for your needs.
+                    </p>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-700">Features</th>
+                                <th class="py-4 px-6 text-center font-semibold text-gray-700">Free</th>
+                                <th class="py-4 px-6 text-center font-semibold text-gray-700">Professional</th>
+                                <th class="py-4 px-6 text-center font-semibold text-gray-700">Enterprise</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="py-4 px-6 font-medium">Technology Lookups</td>
+                                <td class="py-4 px-6 text-center">100/month</td>
+                                <td class="py-4 px-6 text-center">5,000/month</td>
+                                <td class="py-4 px-6 text-center">Unlimited</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-6 font-medium">API Access</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium">Browser Extension</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-6 font-medium">Advanced Reports</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium">Technology Alerts</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-6 font-medium">Historical Data</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">6 months</td>
+                                <td class="py-4 px-6 text-center">Unlimited</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium">Email Support</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-4 px-6 font-medium">Priority Support</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-6 font-medium">Custom Integrations</td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-times text-red-500"></i>
+                                </td>
+                                <td class="py-4 px-6 text-center">
+                                    <i class="fas fa-check text-green-500"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Find answers to common questions about our pricing plans.
+                    </p>
+                </div>
+                
+                <div class="max-w-3xl mx-auto">
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <div class="p-6 border-b">
+                            <button class="flex justify-between items-center w-full text-left faq-toggle">
+                                <h3 class="text-lg font-semibold">Can I change my plan later?</h3>
+                                <i class="fas fa-chevron-down text-gray-500"></i>
+                            </button>
+                            <div class="faq-content hidden mt-4 text-gray-600">
+                                Yes, you can upgrade or downgrade your plan at any time. If you upgrade, you'll be charged a prorated amount for the remainder of your billing cycle. If you downgrade, the change will take effect at the start of your next billing cycle.
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 border-b">
+                            <button class="flex justify-between items-center w-full text-left faq-toggle">
+                                <h3 class="text-lg font-semibold">What payment methods do you accept?</h3>
+                                <i class="fas fa-chevron-down text-gray-500"></i>
+                            </button>
+                            <div class="faq-content hidden mt-4 text-gray-600">
+                                We accept all major credit cards including Visa, Mastercard, American Express, and Discover. For Enterprise plans, we also accept bank transfers and purchase orders.
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 border-b">
+                            <button class="flex justify-between items-center w-full text-left faq-toggle">
+                                <h3 class="text-lg font-semibold">Do you offer discounts for non-profits or educational institutions?</h3>
+                                <i class="fas fa-chevron-down text-gray-500"></i>
+                            </button>
+                            <div class="faq-content hidden mt-4 text-gray-600">
+                                Yes, we offer special pricing for registered non-profits and educational institutions. Please contact our sales team with proof of your status to receive a custom quote.
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <button class="flex justify-between items-center w-full text-left faq-toggle">
+                                <h3 class="text-lg font-semibold">Is there a long-term contract?</h3>
+                                <i class="fas fa-chevron-down text-gray-500"></i>
+                            </button>
+                            <div class="faq-content hidden mt-4 text-gray-600">
+                                No, all of our plans are month-to-month with no long-term contracts. You can cancel your subscription at any time without penalty.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-4">Ready to get started?</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">
+                    Choose the plan that works best for you and start discovering technologies today.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="bg-white text-blue-600 hover:bg-gray-100 font-medium py-3 px-8 rounded-lg transition">
+                        Start Free Trial
+                    </button>
+                    <button class="bg-transparent hover:bg-white/10 text-white font-medium py-3 px-8 rounded-lg border border-white transition">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">TechAnalyzer</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Discover the technologies behind any website.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Browser Extension</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">API</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Reports</a></li>
+                        <li><a href="pricing.html" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="technologies.html" class="text-gray-400 hover:text-white transition">Technologies</a></li>
+                        <li><a href="use-cases.html" class="text-gray-400 hover:text-white transition">Use Cases</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">
+                        Subscribe to our newsletter for the latest updates.
+                    </p>
+                    <div class="mt-4 flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-600 w-full">
+                        <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 TechAnalyzer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Pricing toggle
+        const monthlyToggle = document.getElementById('monthly-toggle');
+        const yearlyToggle = document.getElementById('yearly-toggle');
+        const monthlyPrices = document.querySelectorAll('.monthly-price');
+        const yearlyPrices = document.querySelectorAll('.yearly-price');
+
+        monthlyToggle.addEventListener('click', function() {
+            monthlyToggle.classList.add('bg-white', 'shadow');
+            monthlyToggle.classList.remove('bg-transparent');
+            yearlyToggle.classList.remove('bg-white', 'shadow');
+            yearlyToggle.classList.add('bg-transparent');
+            
+            monthlyPrices.forEach(price => price.classList.remove('hidden'));
+            yearlyPrices.forEach(price => price.classList.add('hidden'));
+        });
+
+        yearlyToggle.addEventListener('click', function() {
+            yearlyToggle.classList.add('bg-white', 'shadow');
+            yearlyToggle.classList.remove('bg-transparent');
+            monthlyToggle.classList.remove('bg-white', 'shadow');
+            monthlyToggle.classList.add('bg-transparent');
+            
+            yearlyPrices.forEach(price => price.classList.remove('hidden'));
+            monthlyPrices.forEach(price => price.classList.add('hidden'));
+        });
+
+        // FAQ toggle
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                
+                if (content.classList.contains('hidden')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
